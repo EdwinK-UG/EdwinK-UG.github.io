@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edwin Kitaka — Projects</title>
+<meta name="description" content="Projects by Edwin Kitaka: Deutschklinik, Pharmacy POS, Price Tag and more.">
+<meta property="og:title" content="Edwin Kitaka — Projects">
+<meta property="og:description" content="Software I've built: a German-learning platform, an offline-first pharmacy POS, live shop prices, and more.">
+<meta property="og:url" content="https://kitaka.me/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f2ea;
+    --ink: #1c1917;
+    --muted: #6b645b;
+    --line: #ded7ca;
+    --card: #fbf9f4;
+    --accent: #c2410c;
+    --accent-ink: #fff;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151311;
+      --ink: #f1ece2;
+      --muted: #a39b8d;
+      --line: #2e2a25;
+      --card: #1c1916;
+      --accent: #fb923c;
+      --accent-ink: #1c1917;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- header ---------- */
+  header { padding: 72px 0 56px; }
+  .mark {
+    font: 600 13px/1 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .mark::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+  h1 {
+    font: 400 clamp(46px, 9vw, 104px)/.98 var(--serif);
+    letter-spacing: -.025em;
+    margin: 28px 0 0;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { max-width: 34em; margin: 26px 0 0; color: var(--muted); font-size: 19px; }
+
+  /* ---------- project list ---------- */
+  .list { border-top: 1px solid var(--ink); }
+  .project {
+    display: grid;
+    grid-template-columns: 76px 1fr auto;
+    gap: 8px 32px;
+    padding: 36px 0 38px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .project:hover .title { color: var(--accent); }
+  .num { font: 500 14px/2.6 var(--mono); color: var(--muted); }
+  .title {
+    font: 400 clamp(28px, 4.2vw, 42px)/1.1 var(--serif);
+    letter-spacing: -.015em;
+    margin: 0;
+    transition: color .15s;
+  }
+  .kind { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 12px 0 0; }
+  .desc { margin: 14px 0 0; max-width: 40em; }
+  .tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li {
+    font: 500 12.5px/1 var(--mono);
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+  }
+  .links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 6px; min-width: 150px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 600 14px/1 var(--sans);
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .12s, background .15s, color .15s;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .private {
+    font: 500 12.5px/1 var(--mono); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 11px 0;
+  }
+  .private::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .6; }
+
+
+  footer { padding: 72px 0 56px; color: var(--muted); font: 13px/1.4 var(--mono); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-underline-offset: 3px; }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    header { padding: 44px 0 40px; }
+    .project { grid-template-columns: 1fr; padding: 30px 0 32px; }
+    .num { line-height: 1; }
+    .links { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; padding-top: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">Edwin Kitaka</div>
+    <h1>Things I've <em>built.</em></h1>
+    <p class="lede">Software for learners, shopkeepers and shoppers, from a German dictionary to a pharmacy till that works without the internet.</p>
+  </header>
+
+  <main>
+    <section class="list" aria-label="Projects">
+
+      <article class="project">
+        <div class="num">01</div>
+        <div>
+          <h3 class="title">Deutschklinik</h3>
+          <p class="kind">Web · 2026</p>
+          <p class="desc">A German-learning site built around a monolingual dictionary. It also has vocabulary from A1 to C1, grammar exercises, flashcards, practice games, and accounts for schools and teachers.</p>
+          <ul class="tags"><li>JavaScript</li><li>Supabase</li><li>Cloudflare Workers</li><li>GitHub Pages</li></ul>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://deutschklinik.com/" rel="noopener">Visit site ↗</a>
+          <a class="btn" href="https://github.com/EdwinK-UG/woerterbuch" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="num">02</div>
+        <div>
+          <h3 class="title">Deutschklinik for iPhone</h3>
+          <p class="kind">iOS app · 2026</p>
+          <p class="desc">The same course as a fully native app, with no web views anywhere. The 37,739-entry dictionary works offline, flashcards use spaced repetition, and there are live multiplayer quizzes and animated grammar scenes.</p>
+          <ul class="tags"><li>Swift 6</li><li>SwiftUI</li><li>Supabase Realtime</li><li>Rive</li></ul>
+        </div>
+        <div class="links">
+          <span class="private">Private repository</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="num">03</div>
+        <div>
+          <h3 class="title">Pharmacy POS</h3>
+          <p class="kind">Point of sale · 2026</p>
+          <p class="desc">An offline-first sales and inventory system for community pharmacies and drug shops in Uganda. It keeps selling when the network drops, and it comes with a documented pilot site.</p>
+          <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Offline-first</li><li>Cloudflare Pages</li></ul>
+        </div>
+        <div class="links">
+          <span class="private">Private repository</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="num">04</div>
+        <div>
+          <h3 class="title">Price Tag</h3>
+          <p class="kind">Retail tool · 2026</p>
+          <p class="desc">A shopper scans a barcode and sees the shop's current price. When the owner changes it, every open phone updates within a fraction of a second. It is a single 11&nbsp;MB server binary, one SQLite file per shop, and it needs no app install.</p>
+          <ul class="tags"><li>Go</li><li>SQLite</li><li>PWA</li><li>Playwright</li></ul>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/EdwinK-UG/price_tag" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="num">05</div>
+        <div>
+          <h3 class="title">Value Iteration, From MDPs to Code</h3>
+          <p class="kind">Interactive explainer · 2026</p>
+          <p class="desc">A graphical walk through one step of the value iteration algorithm, connecting each move on screen to the maths behind it and the code that implements it.</p>
+          <ul class="tags"><li>HTML</li><li>Reinforcement learning</li></ul>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="/value-iteration-demo/">Open demo →</a>
+          <a class="btn" href="https://github.com/EdwinK-UG/value-iteration-demo" rel="noopener">Source</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Edwin Kitaka</span>
+    <a href="https://github.com/EdwinK-UG" rel="noopener">github.com/EdwinK-UG</a>
+  </footer>
+
+</div>
+</body>
+</html>
