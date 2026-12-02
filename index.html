@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edwin Kitaka — Projects</title>
-<meta name="description" content="Projects by Edwin Kitaka: Deutschklinik, Pharmacy POS, Price Tag and more.">
+<meta name="description" content="Projects by Edwin Kitaka: Deutschklinik, DawaTill, Price Tag and more.">
 <meta property="og:title" content="Edwin Kitaka — Projects">
-<meta property="og:description" content="Software I've built: a German-learning platform, an offline-first pharmacy POS, live shop prices, and more.">
+<meta property="og:description" content="Software I've built: a German-learning platform, DawaTill for community pharmacies, live shop prices, and more.">
+<meta property="og:image" content="https://kitaka.me/edwin.jpg">
 <meta property="og:url" content="https://kitaka.me/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
@@ -48,6 +49,9 @@
 
   /* ---------- header ---------- */
   header { padding: 72px 0 56px; }
+  .hero { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; margin-top: 36px; }
+  .portrait { margin: 0; }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); }
   .mark {
     font: 600 13px/1 var(--mono);
     letter-spacing: .14em;
@@ -57,9 +61,9 @@
   }
   .mark::after { content: ""; height: 1px; flex: 1; background: var(--line); }
   h1 {
-    font: 400 clamp(46px, 9vw, 104px)/.98 var(--serif);
+    font: 400 clamp(46px, 8.4vw, 92px)/.98 var(--serif);
     letter-spacing: -.025em;
-    margin: 28px 0 0;
+    margin: 0;
   }
   h1 em { font-style: italic; color: var(--accent); }
   .lede { max-width: 34em; margin: 26px 0 0; color: var(--muted); font-size: 19px; }
@@ -84,6 +88,10 @@
   }
   .kind { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 12px 0 0; }
   .desc { margin: 14px 0 0; max-width: 40em; }
+  .features { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .features li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 18px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .features strong { display: block; color: var(--ink); font: 400 19px/1.25 var(--serif); margin-bottom: 6px; }
+  .soon { display: inline-block; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 4px 7px; margin-left: 6px; vertical-align: 2px; }
   .tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .tags li {
     font: 500 12.5px/1 var(--mono);
@@ -124,6 +132,9 @@
     body { font-size: 16px; }
     .wrap { padding: 0 20px; }
     header { padding: 44px 0 40px; }
+    .hero { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+    .portrait { max-width: 360px; }
+    .features { grid-template-columns: 1fr; }
     .project { grid-template-columns: 1fr; padding: 30px 0 32px; }
     .num { line-height: 1; }
     .links { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; padding-top: 12px; }
@@ -136,8 +147,15 @@
 
   <header>
     <div class="mark">Edwin Kitaka</div>
-    <h1>Things I've <em>built.</em></h1>
-    <p class="lede">Software for learners, shopkeepers and shoppers, from a German dictionary to a pharmacy till that works without the internet.</p>
+    <div class="hero">
+      <div>
+        <h1>Things I've <em>built.</em></h1>
+        <p class="lede">Software for learners, shopkeepers and shoppers, from a German dictionary to a pharmacy system that works without the internet.</p>
+      </div>
+      <figure class="portrait">
+        <img src="edwin.jpg" width="960" height="1200" alt="Edwin Kitaka taking a selfie on a hillside above a wide valley">
+      </figure>
+    </div>
   </header>
 
   <main>
@@ -173,13 +191,19 @@
       <article class="project">
         <div class="num">03</div>
         <div>
-          <h3 class="title">Pharmacy POS</h3>
-          <p class="kind">Point of sale · 2026</p>
-          <p class="desc">An offline-first sales and inventory system for community pharmacies and drug shops in Uganda. It keeps selling when the network drops, and it comes with a documented pilot site.</p>
-          <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Offline-first</li><li>Cloudflare Pages</li></ul>
+          <h3 class="title">DawaTill</h3>
+          <p class="kind">Pharmacy point of sale · 2026</p>
+          <p class="desc">Software for running a community pharmacy. It streamlines dispensing and the supply chain behind it, with the owner's business interests in mind. It works offline, and is light and fast enough for very slow computers, on the desktop or in the browser.</p>
+          <ul class="features">
+            <li><strong>Receive stock from a photo</strong>Take a picture of a supplier invoice and DawaTill updates quantities, expiry dates and more. No internet needed.</li>
+            <li><strong>Expiry protection</strong>Expired stock isn't dispensed, and warnings arrive as early as you choose, such as two months ahead.</li>
+            <li><strong>Rational medicine use <span class="soon">In progress</span></strong>We're building in the clinical guidelines of the country where it's used, so they're at hand while dispensing.</li>
+            <li><strong>Your data stays yours</strong>From the start, the owner can choose to keep all data local, with no copy held by us.</li>
+          </ul>
+          <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Offline-first</li><li>Desktop &amp; browser</li></ul>
         </div>
         <div class="links">
-          <span class="private">Private repository</span>
+          <a class="btn primary" href="https://dawatill.app/" rel="noopener">Visit dawatill.app ↗</a>
         </div>
       </article>
 
