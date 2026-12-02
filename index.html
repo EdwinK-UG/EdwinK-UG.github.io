@@ -1,247 +1,463 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edwin Kitaka — Projects</title>
-<meta name="description" content="Projects by Edwin Kitaka: Deutschklinik, DawaTill, Price Tag and more.">
-<meta property="og:title" content="Edwin Kitaka — Projects">
-<meta property="og:description" content="Software I've built: a German-learning platform, DawaTill for community pharmacies, live shop prices, and more.">
-<meta property="og:image" content="https://kitaka.me/edwin.jpg">
-<meta property="og:url" content="https://kitaka.me/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #f6f2ea;
-    --ink: #1c1917;
-    --muted: #6b645b;
-    --line: #ded7ca;
-    --card: #fbf9f4;
-    --accent: #c2410c;
-    --accent-ink: #fff;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edwin Kitaka — Projects</title>
+  <meta name="description" content="Projects by Edwin Kitaka: Deutschklinik, DawaTill, Price Tag and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edwin Kitaka — Projects">
+  <meta property="og:description" content="Software I've built: a German-learning platform, DawaTill for community pharmacies, live shop prices, and more.">
+  <meta property="og:image" content="https://kitaka.me/edwin.jpg">
+  <meta property="og:image:alt" content="Edwin Kitaka on a hillside above a wide valley under a blue-grey sky.">
+  <meta property="og:url" content="https://kitaka.me/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edwin Kitaka — Projects">
+  <meta name="twitter:description" content="Software I've built: a German-learning platform, DawaTill for community pharmacies, live shop prices, and more.">
+  <meta name="twitter:image" content="https://kitaka.me/edwin.jpg">
+  <meta name="twitter:image:alt" content="Edwin Kitaka on a hillside above a wide valley under a blue-grey sky.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#142d38">
+  <link rel="canonical" href="https://kitaka.me/">
+  <link rel="preload" as="image" href="edwin.jpg" fetchpriority="high">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142d38'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23d0eee6'%3EK%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('kitaka-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+  <style>
     :root {
-      --bg: #151311;
-      --ink: #f1ece2;
-      --muted: #a39b8d;
-      --line: #2e2a25;
-      --card: #1c1916;
-      --accent: #fb923c;
-      --accent-ink: #1c1917;
+      color-scheme: light;
+      --page: #eaf0ed;
+      --ink: #17343c;
+      --muted: #465f64;
+      --line: #bacbc6;
+      --feature: #d0dfd5;
+      --feature-line: #a3b9ac;
+      --tag: #dde7e1;
+      --accent: #245744;
+      --focus: #14787b;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --gutter: clamp(22px, 4.5vw, 64px);
     }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.55 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
-
-  /* ---------- header ---------- */
-  header { padding: 72px 0 56px; }
-  .hero { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; margin-top: 36px; }
-  .portrait { margin: 0; }
-  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); }
-  .mark {
-    font: 600 13px/1 var(--mono);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: flex; align-items: center; gap: 12px;
-  }
-  .mark::after { content: ""; height: 1px; flex: 1; background: var(--line); }
-  h1 {
-    font: 400 clamp(46px, 8.4vw, 92px)/.98 var(--serif);
-    letter-spacing: -.025em;
-    margin: 0;
-  }
-  h1 em { font-style: italic; color: var(--accent); }
-  .lede { max-width: 34em; margin: 26px 0 0; color: var(--muted); font-size: 19px; }
-
-  /* ---------- project list ---------- */
-  .list { border-top: 1px solid var(--ink); }
-  .project {
-    display: grid;
-    grid-template-columns: 76px 1fr auto;
-    gap: 8px 32px;
-    padding: 36px 0 38px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-  }
-  .project:hover .title { color: var(--accent); }
-  .num { font: 500 14px/2.6 var(--mono); color: var(--muted); }
-  .title {
-    font: 400 clamp(28px, 4.2vw, 42px)/1.1 var(--serif);
-    letter-spacing: -.015em;
-    margin: 0;
-    transition: color .15s;
-  }
-  .kind { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 12px 0 0; }
-  .desc { margin: 14px 0 0; max-width: 40em; }
-  .features { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .features li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 18px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-  .features strong { display: block; color: var(--ink); font: 400 19px/1.25 var(--serif); margin-bottom: 6px; }
-  .soon { display: inline-block; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 4px 7px; margin-left: 6px; vertical-align: 2px; }
-  .tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags li {
-    font: 500 12.5px/1 var(--mono);
-    padding: 7px 10px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--muted);
-  }
-  .links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 6px; min-width: 150px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font: 600 14px/1 var(--sans);
-    padding: 11px 16px;
-    border-radius: 10px;
-    border: 1px solid var(--ink);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: transform .12s, background .15s, color .15s;
-  }
-  .btn:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .private {
-    font: 500 12.5px/1 var(--mono); color: var(--muted);
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 11px 0;
-  }
-  .private::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .6; }
-
-
-  footer { padding: 72px 0 56px; color: var(--muted); font: 13px/1.4 var(--mono); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { text-underline-offset: 3px; }
-
-  /* ---------- small screens ---------- */
-  @media (max-width: 760px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 20px; }
-    header { padding: 44px 0 40px; }
-    .hero { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
-    .portrait { max-width: 360px; }
-    .features { grid-template-columns: 1fr; }
-    .project { grid-template-columns: 1fr; padding: 30px 0 32px; }
-    .num { line-height: 1; }
-    .links { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; padding-top: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #101f26;
+        --ink: #e5f0eb;
+        --muted: #b3c8c7;
+        --line: #3b5357;
+        --feature: #203c35;
+        --feature-line: #4c6b5d;
+        --tag: #263c3d;
+        --accent: #c1e4c8;
+        --focus: #a0e6dd;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101f26;
+      --ink: #e5f0eb;
+      --muted: #b3c8c7;
+      --line: #3b5357;
+      --feature: #203c35;
+      --feature-line: #4c6b5d;
+      --tag: #263c3d;
+      --accent: #c1e4c8;
+      --focus: #a0e6dd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 17px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, main:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 5px;
+    }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100%, 1408px); margin-inline: auto; padding-inline: var(--gutter); }
+    .skip {
+      position: absolute;
+      z-index: 10;
+      top: 12px;
+      left: 12px;
+      padding: 12px 20px;
+      color: #142d38;
+      background: #fff;
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: translateY(0); }
+    .hero {
+      --focus: #b6f3e9;
+      position: relative;
+      isolation: isolate;
+      height: clamp(700px, 76vw, 1100px);
+      background: #142d38;
+      color: #f2faf7;
+    }
+    .hero-photo {
+      position: absolute;
+      z-index: -3;
+      top: 0;
+      left: 50%;
+      width: min(100%, 1440px);
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0;
+      transform: translateX(-50%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9,29,43,.88), rgba(9,29,43,.65) 21%, rgba(9,29,43,.12) 39%, transparent 55%);
+      pointer-events: none;
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 28px;
+    }
+    .name { font-size: 14px; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
+    .theme-toggle {
+      min-height: 44px;
+      padding: 7px 14px;
+      border: 1px solid #9eb8bc;
+      border-radius: 999px;
+      color: #f2faf7;
+      background: #142d38;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { background: #244752; }
+    h1 {
+      padding-top: 8px;
+      font-size: clamp(48px, 7.7vw, 116px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    .hero-intro {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: #142d38;
+      color: #edf6f2;
+    }
+    .intro-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding-block: 28px;
+    }
+    .intro-inner p { max-width: 65ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; }
+    .explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 44px;
+      flex-shrink: 0;
+      font-size: 13px;
+      text-decoration-thickness: 1px;
+    }
+    .explore span { font-size: 24px; }
+    main { padding-block: clamp(40px, 5vw, 76px) 0; }
+    .eyebrow {
+      color: var(--muted);
+      font: 500 12px/1.6 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .featured-label { margin-bottom: 20px; }
+    .featured { padding: clamp(24px, 4.5vw, 64px); background: var(--feature); }
+    .feature-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px 36px;
+      margin-block: 16px 26px;
+    }
+    .featured h2 {
+      font-size: clamp(48px, 6.5vw, 86px);
+      line-height: 1.04;
+      font-weight: 650;
+      letter-spacing: -.06em;
+    }
+    .feature-description { max-width: 71ch; font-size: clamp(18px, 1.75vw, 23px); line-height: 1.65; }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 650;
+      text-decoration-thickness: 1px;
+    }
+    .project-link:hover { text-decoration-thickness: 2px; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 44px;
+      margin-block: 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .features li { padding-top: 20px; border-top: 1px solid var(--feature-line); }
+    .features h3 { margin-bottom: 8px; font-size: 18px; line-height: 1.45; font-weight: 650; }
+    .features p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .status {
+      display: inline-block;
+      margin-left: 8px;
+      color: var(--accent);
+      font: 600 11px/1.7 var(--mono);
+      letter-spacing: .03em;
+      vertical-align: 2px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--tag);
+      color: var(--muted);
+      font: 400 12px/1.6 var(--mono);
+    }
+    .featured .tags li { background: transparent; padding: 0; }
+    .featured .tags { gap: 8px 20px; }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 64px;
+      margin-top: 48px;
+    }
+    .project {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-block: 34px 42px;
+      border-top: 1px solid var(--line);
+    }
+    .project h2 {
+      margin-block: 14px 20px;
+      font-size: clamp(29px, 2.7vw, 39px);
+      font-weight: 600;
+      line-height: 1.13;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+    .project-description { margin-bottom: 24px; }
+    .project .tags { margin-top: auto; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; }
+    .private { margin-top: 22px; color: var(--muted); font-size: 13px; line-height: 44px; }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 16px;
+      padding-block: 28px 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (min-width: 1600px) {
+      .hero-photo { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    }
+    @media (min-width: 761px) and (max-width: 1100px) {
+      .hero { height: calc(clamp(700px, 76vw, 1100px) + 76px); }
+      .hero-photo { top: 76px; height: calc(100% - 76px); }
+    }
+    @media (max-width: 760px) {
+      .hero { height: 780px; }
+      .hero-photo { top: 76px; height: calc(100% - 76px); }
+      .masthead { padding-block: 18px; }
+      .name { font-size: 12px; }
+      .theme-toggle { font-size: 12px; padding-inline: 12px; }
+      h1 { padding-top: 10px; font-size: clamp(36px, 8.3vw, 62px); }
+      .intro-inner { display: block; padding-block: 24px 18px; }
+      .intro-inner p { font-size: 17px; }
+      .explore { margin-top: 12px; }
+      .project-grid { gap: 0 32px; }
+      .features { gap: 26px 30px; }
+    }
+    @media (max-width: 580px) {
+      .hero { height: 720px; height: clamp(660px, 95svh, 800px); }
+      .featured { padding: 26px 22px 30px; }
+      .feature-heading { align-items: flex-start; gap: 12px; margin-block: 14px 20px; }
+      .featured h2 { font-size: 54px; }
+      .feature-heading .project-link { width: 100%; }
+      .feature-description { font-size: 18px; }
+      .features { grid-template-columns: 1fr; gap: 26px; margin-block: 30px; }
+      .project-grid { grid-template-columns: 1fr; margin-top: 36px; }
+      .project { padding-block: 28px 34px; }
+      .project h2 { font-size: 32px; }
+      .eyebrow { font-size: 11px; }
+      .site-footer { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <div class="mark">Edwin Kitaka</div>
-    <div class="hero">
-      <div>
-        <h1>Things I've <em>built.</em></h1>
-        <p class="lede">Software for learners, shopkeepers and shoppers, from a German dictionary to a pharmacy system that works without the internet.</p>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header class="hero">
+    <img class="hero-photo" src="edwin.jpg" width="1122" height="1402" fetchpriority="high" decoding="async" alt="Edwin Kitaka wearing a navy sailing T-shirt and a backpack on a hillside above a wide valley.">
+    <div class="wrap">
+      <div class="masthead">
+        <p class="name">Edwin Kitaka</p>
+        <button class="theme-toggle" id="theme-toggle" type="button" hidden>Dark mode</button>
       </div>
-      <figure class="portrait">
-        <img src="edwin.jpg" width="960" height="1200" alt="Edwin Kitaka taking a selfie on a hillside above a wide valley">
-      </figure>
+      <h1>Things I've built.</h1>
+    </div>
+    <div class="hero-intro">
+      <div class="wrap intro-inner">
+        <p>Software for learners, shopkeepers and shoppers, from a German dictionary to a pharmacy system that works without the internet.</p>
+        <a class="explore" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="list" aria-label="Projects">
+  <main class="wrap" id="projects" tabindex="-1" aria-label="Projects">
+    <p class="eyebrow featured-label">Featured project</p>
+    <article class="featured" aria-labelledby="dawatill-title">
+      <p class="eyebrow">Pharmacy point of sale · 2026</p>
+      <div class="feature-heading">
+        <h2 id="dawatill-title">DawaTill</h2>
+        <a class="project-link" href="https://dawatill.app/">Visit DawaTill <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="feature-description">Software for running a community pharmacy. It streamlines dispensing and the supply chain behind it, with the owner's business interests in mind. It works offline and is light and fast enough for very slow computers, on desktop or in the browser.</p>
+      <ul class="features">
+        <li>
+          <h3>Receive stock from a photo</h3>
+          <p>Photograph a supplier invoice and quantities, expiry dates and more update. No internet needed.</p>
+        </li>
+        <li>
+          <h3>Expiry protection</h3>
+          <p>Expired stock isn't dispensed, and warnings arrive as early as you choose, such as two months ahead.</p>
+        </li>
+        <li>
+          <h3>Rational medicine use <span class="status">IN PROGRESS</span></h3>
+          <p>We're building in the clinical guidelines of the country where it's used, so they're at hand while dispensing.</p>
+        </li>
+        <li>
+          <h3>Your data stays yours</h3>
+          <p>From the start, the owner can choose to keep all data local, with no copy held by us.</p>
+        </li>
+      </ul>
+      <ul class="tags" aria-label="DawaTill technologies">
+        <li>TypeScript</li><li>Rust</li><li>Offline-first</li><li>Desktop &amp; browser</li>
+      </ul>
+    </article>
 
-      <article class="project">
-        <div class="num">01</div>
-        <div>
-          <h3 class="title">Deutschklinik</h3>
-          <p class="kind">Web · 2026</p>
-          <p class="desc">A German-learning site built around a monolingual dictionary. It also has vocabulary from A1 to C1, grammar exercises, flashcards, practice games, and accounts for schools and teachers.</p>
-          <ul class="tags"><li>JavaScript</li><li>Supabase</li><li>Cloudflare Workers</li><li>GitHub Pages</li></ul>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://deutschklinik.com/" rel="noopener">Visit site ↗</a>
-          <a class="btn" href="https://github.com/EdwinK-UG/woerterbuch" rel="noopener">Source</a>
+    <div class="project-grid">
+      <article class="project" aria-labelledby="deutschklinik-title">
+        <p class="eyebrow">Web · 2026</p>
+        <h2 id="deutschklinik-title">Deutschklinik</h2>
+        <p class="project-description">A German-learning site built around a monolingual dictionary, with vocabulary from A1 to C1, grammar exercises, flashcards, practice games, and accounts for schools and teachers.</p>
+        <ul class="tags" aria-label="Deutschklinik technologies">
+          <li>JavaScript</li><li>Supabase</li><li>Cloudflare Workers</li><li>GitHub Pages</li>
+        </ul>
+        <div class="project-links">
+          <a class="project-link" href="https://deutschklinik.com/">Visit site <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/EdwinK-UG/woerterbuch">Source <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
-      <article class="project">
-        <div class="num">02</div>
-        <div>
-          <h3 class="title">Deutschklinik for iPhone</h3>
-          <p class="kind">iOS app · 2026</p>
-          <p class="desc">The same course as a fully native app, with no web views anywhere. The 37,739-entry dictionary works offline, flashcards use spaced repetition, and there are live multiplayer quizzes and animated grammar scenes.</p>
-          <ul class="tags"><li>Swift 6</li><li>SwiftUI</li><li>Supabase Realtime</li><li>Rive</li></ul>
-        </div>
-        <div class="links">
-          <span class="private">Private repository</span>
+      <article class="project" aria-labelledby="iphone-title">
+        <p class="eyebrow">iOS app · 2026</p>
+        <h2 id="iphone-title">Deutschklinik for iPhone</h2>
+        <p class="project-description">The same course as a fully native app with no web views. The 37,739-entry dictionary works offline, flashcards use spaced repetition, and there are live multiplayer quizzes and animated grammar scenes.</p>
+        <ul class="tags" aria-label="Deutschklinik for iPhone technologies">
+          <li>Swift 6</li><li>SwiftUI</li><li>Supabase Realtime</li><li>Rive</li>
+        </ul>
+        <p class="private">Private repository</p>
+      </article>
+
+      <article class="project" aria-labelledby="price-tag-title">
+        <p class="eyebrow">Retail tool · 2026</p>
+        <h2 id="price-tag-title">Price Tag</h2>
+        <p class="project-description">A shopper scans a barcode and sees the shop's current price. When the owner changes it, every open phone updates within a fraction of a second. A single 11 MB server binary, one SQLite file per shop, no app install.</p>
+        <ul class="tags" aria-label="Price Tag technologies">
+          <li>Go</li><li>SQLite</li><li>PWA</li><li>Playwright</li>
+        </ul>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/EdwinK-UG/price_tag">Source <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
-      <article class="project">
-        <div class="num">03</div>
-        <div>
-          <h3 class="title">DawaTill</h3>
-          <p class="kind">Pharmacy point of sale · 2026</p>
-          <p class="desc">Software for running a community pharmacy. It streamlines dispensing and the supply chain behind it, with the owner's business interests in mind. It works offline, and is light and fast enough for very slow computers, on the desktop or in the browser.</p>
-          <ul class="features">
-            <li><strong>Receive stock from a photo</strong>Take a picture of a supplier invoice and DawaTill updates quantities, expiry dates and more. No internet needed.</li>
-            <li><strong>Expiry protection</strong>Expired stock isn't dispensed, and warnings arrive as early as you choose, such as two months ahead.</li>
-            <li><strong>Rational medicine use <span class="soon">In progress</span></strong>We're building in the clinical guidelines of the country where it's used, so they're at hand while dispensing.</li>
-            <li><strong>Your data stays yours</strong>From the start, the owner can choose to keep all data local, with no copy held by us.</li>
-          </ul>
-          <ul class="tags"><li>TypeScript</li><li>Rust</li><li>Offline-first</li><li>Desktop &amp; browser</li></ul>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://dawatill.app/" rel="noopener">Visit dawatill.app ↗</a>
+      <article class="project" aria-labelledby="value-iteration-title">
+        <p class="eyebrow">Interactive explainer · 2026</p>
+        <h2 id="value-iteration-title">Value Iteration, From MDPs to Code</h2>
+        <p class="project-description">A graphical walk through one step of the value iteration algorithm, connecting each move on screen to the maths and the code behind it.</p>
+        <ul class="tags" aria-label="Value Iteration technologies">
+          <li>HTML</li><li>Reinforcement learning</li>
+        </ul>
+        <div class="project-links">
+          <a class="project-link" href="/value-iteration-demo/">Try the explainer <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="https://github.com/EdwinK-UG/value-iteration-demo">Source <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-
-      <article class="project">
-        <div class="num">04</div>
-        <div>
-          <h3 class="title">Price Tag</h3>
-          <p class="kind">Retail tool · 2026</p>
-          <p class="desc">A shopper scans a barcode and sees the shop's current price. When the owner changes it, every open phone updates within a fraction of a second. It is a single 11&nbsp;MB server binary, one SQLite file per shop, and it needs no app install.</p>
-          <ul class="tags"><li>Go</li><li>SQLite</li><li>PWA</li><li>Playwright</li></ul>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://github.com/EdwinK-UG/price_tag" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="num">05</div>
-        <div>
-          <h3 class="title">Value Iteration, From MDPs to Code</h3>
-          <p class="kind">Interactive explainer · 2026</p>
-          <p class="desc">A graphical walk through one step of the value iteration algorithm, connecting each move on screen to the maths behind it and the code that implements it.</p>
-          <ul class="tags"><li>HTML</li><li>Reinforcement learning</li></ul>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="/value-iteration-demo/">Open demo →</a>
-          <a class="btn" href="https://github.com/EdwinK-UG/value-iteration-demo" rel="noopener">Source</a>
-        </div>
-      </article>
-
-    </section>
+    </div>
   </main>
 
-  <footer>
-    <span>© 2026 Edwin Kitaka</span>
-    <a href="https://github.com/EdwinK-UG" rel="noopener">github.com/EdwinK-UG</a>
-  </footer>
+  <div class="wrap">
+    <footer class="site-footer">
+      <p>© 2026 Edwin Kitaka</p>
+      <a href="https://github.com/EdwinK-UG">GitHub <span aria-hidden="true">&nbsp;↗</span></a>
+    </footer>
+  </div>
 
-</div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      const isDark = () => root.dataset.theme
+        ? root.dataset.theme === 'dark' : systemTheme.matches;
+      function updateButton() {
+        const next = isDark() ? 'light' : 'dark';
+        button.textContent = `${next === 'dark' ? 'Dark' : 'Light'} mode`;
+        button.setAttribute('aria-label', `Switch to ${next} mode`);
+      }
+      button.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('kitaka-theme', next); } catch {}
+        updateButton();
+      });
+      systemTheme.addEventListener('change', updateButton);
+      updateButton();
+      button.hidden = false;
+    })();
+  </script>
 </body>
 </html>
